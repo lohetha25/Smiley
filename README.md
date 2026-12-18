@@ -1,33 +1,79 @@
-# Ex07 Smiley Drawing using HTML5 Canvas
-## Date:
-## AIM:
-To design a web application to draw a smiley face using HTML5 Canvas and JavaScript.
-## DESIGN STEPS:
-### Step 1:
-Create an HTML5 web page with a Canvas element for drawing the smiley face.
+# Django Drawing App
 
-### Step 2:
-Set the width and height of the Canvas and define its drawing area.
+A simple drawing application built with **Django, HTML Canvas, CSS, and JavaScript**.
 
-### Step 3:
-Use JavaScript to obtain the Canvas context and draw the circular face using the arc() method.
+## Features
+- Draw freehand lines, straight lines, circles, and rectangles.
+- Choose a drawing colour and line width.
+- Eraser and Clear Canvas controls.
+- Undo the most recent drawing action.
+- Download the canvas as a PNG image.
+- Responsive, user-friendly interface.
 
-### Step 4:
-Use different colors and drawing methods to create the face, eyes, nose and smiling mouth.
+## Run in VS Code (Windows)
 
-### Step 5:
-Use CSS to create an attractive webpage and properly align the Canvas.
+1. Extract `django_drawing_app.zip`.
+2. Open the extracted `django_drawing_app` folder in VS Code.
+3. Open **Terminal → New Terminal**.
+4. Create a virtual environment:
 
-### Step 6:
-Validate the HTML and CSS code and execute the web application in Localhost.
+   ```powershell
+   python -m venv venv
+   ```
 
-## PROGRAM
+5. Activate it:
 
+   ```powershell
+   .\venv\Scripts\Activate
+   ```
 
+6. Install Django:
 
-## OUTPUT
+   ```powershell
+   pip install -r requirements.txt
+   ```
 
+7. Start the development server:
 
+   ```powershell
+   python manage.py runserver
+   ```
 
-## RESULT
-Thus the program for creating Smiley using HTML5 Canvas graphics is successfully executed.
+8. Open http://127.0.0.1:8000/ in your browser.
+
+## Project structure
+
+```text
+django_drawing_app/
+│   manage.py
+│   requirements.txt
+│   README.md
+│   .gitignore
+│
+├── drawing_site/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+└── drawing/
+    ├── __init__.py
+    ├── admin.py
+    ├── apps.py
+    ├── models.py
+    ├── tests.py
+    ├── urls.py
+    ├── views.py
+    ├── templates/
+    │   └── drawing/
+    │       └── index.html
+    └── static/
+        └── drawing/
+            ├── css/
+            │   └── style.css
+            └── js/
+                └── drawing.js
+```
+
+The `venv` folder and generated database are intentionally not included in the ZIP. Django creates the database when you run migrations.

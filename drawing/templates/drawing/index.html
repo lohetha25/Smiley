@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SketchSpace | Drawing Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'drawing/css/style.css' %}">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="SketchSpace home">
+                <span class="brand-mark">✦</span>
+                <span>sketch<span class="brand-light">space</span></span>
+            </a>
+            <div class="topbar-right">
+                <span class="saved-status"><span class="status-dot"></span> Your canvas is ready</span>
+                <button class="download-btn" id="downloadBtn" type="button">↓ <span>Export PNG</span></button>
+            </div>
+        </header>
+
+        <section class="intro">
+            <div>
+                <p class="eyebrow">YOUR CREATIVE PLAYGROUND</p>
+                <h1>Make something <span>beautiful.</span></h1>
+                <p class="subtitle">A blank canvas, a few tools, and your imagination.</p>
+            </div>
+            <div class="canvas-hint"><span>✎</span> Pick a tool and start creating</div>
+        </section>
+
+        <section class="workspace" aria-label="Drawing workspace">
+            <aside class="tool-panel">
+                <div class="panel-heading">TOOLS <span>01</span></div>
+                <div class="tool-grid">
+                    <button class="tool-btn active" data-tool="freehand" type="button" title="Freehand">
+                        <span class="tool-icon">〰</span><span>Draw</span>
+                    </button>
+                    <button class="tool-btn" data-tool="line" type="button" title="Straight line">
+                        <span class="tool-icon">／</span><span>Line</span>
+                    </button>
+                    <button class="tool-btn" data-tool="rectangle" type="button" title="Rectangle">
+                        <span class="tool-icon">▭</span><span>Rectangle</span>
+                    </button>
+                    <button class="tool-btn" data-tool="circle" type="button" title="Circle">
+                        <span class="tool-icon">◯</span><span>Circle</span>
+                    </button>
+                    <button class="tool-btn" data-tool="eraser" type="button" title="Eraser">
+                        <span class="tool-icon">▱</span><span>Eraser</span>
+                    </button>
+                </div>
+
+                <div class="panel-divider"></div>
+                <div class="panel-heading">CUSTOMIZE <span>02</span></div>
+                <label class="control-label" for="colorPicker">Brush colour</label>
+                <div class="color-control">
+                    <input id="colorPicker" type="color" value="#7657e8" aria-label="Choose drawing colour">
+                    <span id="colorValue">#7657E8</span>
+                </div>
+                <div class="preset-colors" aria-label="Preset colours">
+                    <button type="button" data-color="#7657e8" style="--swatch:#7657e8" aria-label="Purple"></button>
+                    <button type="button" data-color="#f16b85" style="--swatch:#f16b85" aria-label="Pink"></button>
+                    <button type="button" data-color="#ffad5c" style="--swatch:#ffad5c" aria-label="Orange"></button>
+                    <button type="button" data-color="#36a989" style="--swatch:#36a989" aria-label="Green"></button>
+                    <button type="button" data-color="#34445f" style="--swatch:#34445f" aria-label="Navy"></button>
+                    <button type="button" data-color="#222222" style="--swatch:#222222" aria-label="Black"></button>
+                </div>
+
+                <div class="width-heading">
+                    <label class="control-label" for="lineWidth">Brush size</label>
+                    <output id="widthValue">5 px</output>
+                </div>
+                <input class="width-slider" id="lineWidth" type="range" min="1" max="30" value="5">
+                <div class="range-labels"><span>Fine</span><span>Bold</span></div>
+
+                <div class="panel-divider"></div>
+                <div class="panel-heading">ACTIONS <span>03</span></div>
+                <button class="action-btn" id="undoBtn" type="button"><span>↶</span> Undo last action</button>
+                <button class="action-btn clear-action" id="clearBtn" type="button"><span>⌫</span> Clear canvas</button>
+                <p class="panel-tip">✦ <span>Tip: Try different colours and shapes to bring your ideas to life.</span></p>
+            </aside>
+
+            <section class="canvas-section">
+                <div class="canvas-toolbar">
+                    <div><span class="canvas-live-dot"></span> ARTBOARD <span class="artboard-size">· 900 × 560</span></div>
+                    <span class="canvas-label">UNTITLED CREATION</span>
+                </div>
+                <div class="canvas-wrap">
+                    <canvas id="drawingCanvas" width="900" height="560" aria-label="Drawing canvas"></canvas>
+                    <div class="canvas-empty" id="emptyHint">
+                        <span class="empty-icon">✧</span>
+                        <strong>Your canvas is waiting</strong>
+                        <small>Start drawing something wonderful</small>
+                    </div>
+                </div>
+                <div class="canvas-footer">
+                    <span><kbd>Mouse</kbd> or <kbd>Touch</kbd> to draw</span>
+                    <span><span class="footer-dot"></span> All changes happen locally</span>
+                </div>
+            </section>
+        </section>
+        <footer class="footer">MADE FOR YOUR IMAGINATION <span>✦</span></footer>
+    </main>
+    <script src="{% static 'drawing/js/drawing.js' %}"></script>
+</body>
+</html>
